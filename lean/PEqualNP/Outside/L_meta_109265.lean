@@ -1,5 +1,7 @@
 import PEqualNP.Defs
 
+namespace PEqualNP.Outside.L_meta_109265
+
 private def incidence (u v : Fin 13) : Prop :=
   (u.val + v.val) % 13 ∈ ([0, 1, 3, 9] : List ℕ)
 
@@ -130,6 +132,8 @@ private lemma wordsVerified : ∀ i j : Fin 26, i ≠ j →
       ({g i, g j} : Finset (Fin 26)) = {0, 15} := by
   decide +kernel
 
+end PEqualNP.Outside.L_meta_109265
+
 theorem PEqualNP.Outside.L_meta_109265 :
   let I : Fin 13 → Fin 13 → Prop := fun u v => (u.val + v.val) % 13 ∈ [0, 1, 3, 9]
   let f : (Fin 26 → Bool) → Prop := fun z =>
@@ -146,6 +150,8 @@ theorem PEqualNP.Outside.L_meta_109265 :
       let g : Fin 26 → Fin 26 := w.foldr (fun k acc => σ k ∘ acc) id
       ({g i, g j} : Finset (Fin 26)) = {0, 1} ∨ ({g i, g j} : Finset (Fin 26)) = {0, 13} ∨
         ({g i, g j} : Finset (Fin 26)) = {0, 15} := by
-  refine ⟨relabelBijective, preservesFunction, ?_⟩
+  refine ⟨PEqualNP.Outside.L_meta_109265.relabelBijective,
+    PEqualNP.Outside.L_meta_109265.preservesFunction, ?_⟩
   intro i j different
-  exact ⟨wordFor i j, wordsVerified i j different⟩
+  exact ⟨PEqualNP.Outside.L_meta_109265.wordFor i j,
+    PEqualNP.Outside.L_meta_109265.wordsVerified i j different⟩
